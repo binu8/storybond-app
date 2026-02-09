@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>The Reading Room - StoryBond</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Material Symbols -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Fonts: Inter for UI, Merriweather for Story text -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Theme Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#e85e30",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#211511",
+                        "paper": "#ffffff", // For story card background
+                        "paper-dark": "#2a1d18", // Dark mode story card
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "serif": ["Merriweather", "serif"],
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for a cleaner look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #e5e7eb;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d1d5db;
+        }
+
+        .story-text {
+            font-size: 1.25rem;
+            /* 20px */
+            line-height: 2;
+            /* Generous spacing */
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-[#181311] dark:text-[#f4f1f0] font-display antialiased min-h-screen flex flex-col transition-colors duration-300">
+    <!-- Minimal Top Bar (Distraction Free) -->
+    <header
+        class="sticky top-0 z-40 w-full bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-md border-b border-[#f4f1f0] dark:border-[#3a2d29] px-6 py-4 flex items-center justify-between transition-colors duration-300">
+        <div class="flex items-center gap-3">
+            <a href="/nursery" target="_top"
+                class="p-2 rounded-full hover:bg-[#e85e30]/10 text-[#e85e30] transition-colors"
+                title="Back to Dashboard">
+                <span class="material-symbols-outlined">arrow_back</span>
+            </a>
+            <a href="/nursery" target="_top" class="flex flex-col hover:opacity-80 transition-opacity">
+                <h2 class="text-sm font-bold tracking-wide uppercase text-[#e85e30]">StoryBond</h2>
+                <span class="text-xs text-gray-500 dark:text-gray-400 font-medium">Reading Mode</span>
+            </a>
+        </div>
+        <div class="flex items-center gap-2">
+            <!-- Settings / Reading Preferences -->
+            <button
+                class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-gray-200 dark:hover:bg-[#3a2d29] text-gray-600 dark:text-gray-300 transition-colors">
+                <span class="material-symbols-outlined">text_fields</span>
+            </button>
+            <button
+                class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-gray-200 dark:hover:bg-[#3a2d29] text-gray-600 dark:text-gray-300 transition-colors">
+                <span class="material-symbols-outlined">dark_mode</span>
+            </button>
+        </div>
+    </header>
+    <!-- Main Content Area -->
+    <main class="flex-grow flex flex-col items-center w-full px-4 pb-32">
+        <!-- Story Container -->
+        <article class="max-w-3xl w-full flex flex-col items-center mt-8">
+            <!-- Hero Section -->
+            <div
+                class="relative w-full aspect-[16/9] md:aspect-[21/9] rounded-xl overflow-hidden shadow-lg group mb-10">
+                <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 hover:scale-105"
+                    data-alt="Magical illustration of a young boy looking at a glowing star in a night sky"
+                    style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBVKVNqC4RNnoCUBgKbJSG0WDznu61vDLSfM1l1zRMDlk0bd7HAzR1JJaxhCLQSQKvUC4k1Ic1-ODkZlYMBtzHGRwbH7KDPZuFzNNWJN44HYlKhpssYpEg7u5VT_-YkK6ijS2_9Eu6En8RqYJTzBS3BUBtA6sdotrx32ybd8omQYEKk0HPJY2_0tLx6O0IyyGqKOrJ2HS_EOIPohx7XjdTuk68L22n9eFtfrA7ehXF8sWV_qO4NG4rmkY68ZlCf5HLCcuJFMIS4ntl7');">
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                <!-- Audio Player Overlay -->
+                <div class="absolute bottom-6 left-6 right-6 flex items-end justify-between">
+                    <div class="hidden sm:block">
+                        <!-- Spacer -->
+                    </div>
+                    <button
+                        class="bg-[#e85e30] hover:bg-[#d54d20] text-white px-4 py-2 rounded-full flex items-center gap-2 shadow-lg backdrop-blur-sm transition-all transform hover:scale-105 active:scale-95">
+                        <span class="material-symbols-outlined text-[20px]">play_circle</span>
+                        <span class="text-sm font-bold">Listen (5 min)</span>
+                    </button>
+                </div>
+            </div>
+            <!-- Title Header -->
+            <div class="text-center mb-12 max-w-2xl px-4">
+                <div
+                    class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#e85e30]/10 text-[#e85e30] text-xs font-bold uppercase tracking-wider mb-4">
+                    <span class="material-symbols-outlined text-[14px]">auto_awesome</span>
+                    AI Generated Story
+                </div>
+                <h1
+                    class="text-4xl md:text-5xl lg:text-6xl font-display font-black tracking-tight leading-[1.1] text-gray-900 dark:text-white mb-4">
+                    Aarav and the Lost Star
+                </h1>
+                <div class="flex items-center justify-center gap-4 text-sm text-gray-500 dark:text-gray-400">
+                    <span class="flex items-center gap-1">
+                        <span class="material-symbols-outlined text-[16px]">calendar_today</span>
+                        Oct 24, 2023
+                    </span>
+                    <span class="w-1 h-1 rounded-full bg-gray-300 dark:bg-gray-600"></span>
+                    <span class="flex items-center gap-1">
+                        <span class="material-symbols-outlined text-[16px]">schedule</span>
+                        5 min read
+                    </span>
+                    <span class="w-1 h-1 rounded-full bg-gray-300 dark:bg-gray-600"></span>
+                    <span class="flex items-center gap-1 text-[#e85e30]">
+                        <span class="material-symbols-outlined text-[16px]">favorite</span>
+                        For Aarav
+                    </span>
+                </div>
+            </div>
+            <!-- Divider -->
+            <div class="w-24 h-1 bg-[#e85e30]/20 rounded-full mb-12"></div>
+            <!-- Story Text Content -->
+            <div
+                class="prose prose-lg dark:prose-invert prose-p:font-serif prose-headings:font-display max-w-none w-full px-2 sm:px-8">
+                <p
+                    class="story-text first-letter:text-6xl first-letter:font-bold first-letter:text-[#e85e30] first-letter:mr-2 first-letter:float-left first-letter:leading-[0.8]">
+                    Once upon a time, in the bustling city of Mumbai, there lived a curious little boy named Aarav.
+                    Aarav loved the night sky. While other children played video games, Aarav would sit on his balcony,
+                    tracing constellations with his fingers. The city lights often made it hard to see the stars, but
+                    Aarav knew they were there, winking at him from behind the haze.
+                </p>
+                <p class="story-text">
+                    One evening, something extraordinary happened. The monsoon winds were blowing gently through the
+                    Neem trees when a tiny, glimmering star fell from the sky, landing softly in his mother's tulsi pot.
+                    It didn't crash; it settled like a feather, glowing with a warm, pulsing light that illuminated the
+                    terracotta leaves.
+                </p>
+                <div
+                    class="my-10 p-6 bg-[#e85e30]/5 dark:bg-[#e85e30]/10 border-l-4 border-[#e85e30] rounded-r-lg italic text-gray-700 dark:text-gray-300 font-serif text-lg leading-relaxed">
+                    "The star wasn't hot; it was warm and hummed a gentle tune. 'Hello, Aarav,' it whispered."
+                </div>
+                <p class="story-text">
+                    Aarav's eyes went wide. "You know my name?" he asked, his voice trembling with excitement. He looked
+                    around to see if anyone else had heard, but the city below continued its rhythmic honking and
+                    chatter, oblivious to the magic on the balcony.
+                </p>
+                <p class="story-text">
+                    "I do," the star replied, glowing a soft orange now, matching the marigolds nearby. "I am a
+                    wish-star, but I have lost my way back home. The city lights confused me. Will you help me?"
+                </p>
+                <!-- Embedded Image within story -->
+                <figure class="my-12 rounded-lg overflow-hidden shadow-md">
+                    <img alt="Cityscape at night with bright lights" class="w-full h-64 object-cover"
+                        data-alt="Abstract view of blurred city lights representing the confusing brightness of the city"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5-5J1VnA7698EESgcR3QYipm845wfrv4kpjvOEBJ7FOEhgz5dX9mge2Fh2yERI0jmVpgmmvxdo9bHn54GyDJ1WtVX8RXQJA4AbJF6FzqRPJ0Vu_5jjZyAQFBqL3LeWHKOt24I3rTBxVGRhUNoHdi0WaoDNderpzkvNAmzvcRseULptCjDcWWw9UaWOM5X0H5jaRCzCPBQ4q3jcPSegpc1S3qVnKBk9iKYeNQklayyV1NnigVdIxaH7SQk4DIDwlUtBCZjBJIB4mJs" />
+                    <figcaption class="text-center text-sm text-gray-500 mt-2 italic font-display">The city lights that
+                        confused the little star.</figcaption>
+                </figure>
+                <p class="story-text">
+                    Without hesitation, Aarav nodded. He packed his backpack with his favorite snacks—chakli and
+                    laddoo—and put the little star in his pocket. "Don't worry," he whispered to his glowing pocket.
+                    "We'll find a way."
+                </p>
+                <p class="story-text">
+                    Together, they set off on an adventure that would take them across the rooftops of the city, soaring
+                    high above the Gateway of India, chasing the moonlight back to the heavens where dreams are born.
+                </p>
+            </div>
+            <!-- End Mark -->
+            <div class="flex justify-center mt-16 mb-8 text-[#e85e30]/40">
+                <span class="material-symbols-outlined text-3xl">local_library</span>
+            </div>
+        </article>
+    </main>
+    <!-- Sticky Action Footer -->
+    <div
+        class="fixed bottom-0 left-0 right-0 bg-white dark:bg-[#1f1613] border-t border-[#f4f1f0] dark:border-[#3a2d29] px-6 py-4 shadow-[0_-4px_20px_rgba(0,0,0,0.05)] z-50">
+        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="hidden sm:flex flex-col">
+                <span class="text-xs font-bold uppercase text-gray-400 dark:text-gray-500 tracking-wider">Next
+                    Step</span>
+                <span class="text-sm font-semibold text-gray-900 dark:text-gray-200">Review complete? Decide what to do
+                    next.</span>
+            </div>
+            <div class="flex items-center gap-3 w-full sm:w-auto">
+                <a href="/nursery" target="_top"
+                    class="flex-1 sm:flex-none cursor-pointer flex items-center justify-center gap-2 h-12 px-6 rounded-lg border-2 border-gray-200 dark:border-gray-700 bg-transparent hover:bg-gray-50 dark:hover:bg-[#2a1d18] text-gray-700 dark:text-gray-200 font-bold transition-colors">
+                    <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+                    Back to Nursery
+                </a>
+                <a href="/gift-shop" target="_top"
+                    class="flex-1 sm:flex-none cursor-pointer flex items-center justify-center gap-2 h-12 px-8 rounded-lg bg-[#e85e30] hover:bg-[#d54d20] text-white font-bold shadow-md shadow-[#e85e30]/20 transition-all transform hover:-translate-y-0.5 active:translate-y-0">
+                    <span class="material-symbols-outlined text-[20px] fill-current">redeem</span>
+                    Preview Gift
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

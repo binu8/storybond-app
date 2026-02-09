@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Sign In - StoryBond</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#e85e30",
+                        "primary-hover": "#d54d20",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#211511",
+                        "surface-light": "#ffffff",
+                        "text-main": "#181311",
+                        "text-secondary": "#6b5d56",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px" },
+                    boxShadow: {
+                        "soft": "0 4px 20px -2px rgba(24, 19, 17, 0.08)",
+                        "input": "0 1px 2px 0 rgba(0, 0, 0, 0.05)",
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Custom scrollbar to keep it clean */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background-color: #ddd;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-text-main font-display min-h-screen flex flex-col antialiased selection:bg-primary/20 selection:text-primary">
+    <!-- Navbar (Minimal for Auth Page) -->
+    <header class="w-full px-6 py-5 flex items-center justify-between absolute top-0 left-0 z-10">
+        <div class="flex items-center gap-2">
+            <div class="size-8 text-primary">
+                <span class="material-symbols-outlined text-3xl">menu_book</span>
+            </div>
+            <h2 class="text-text-main text-xl font-bold tracking-tight">StoryBond</h2>
+        </div>
+        <a class="hidden sm:flex text-sm font-medium text-text-secondary hover:text-primary transition-colors" href="#">
+            Help Center
+        </a>
+    </header>
+    <!-- Main Content Area -->
+    <main class="flex-grow flex items-center justify-center p-4 sm:p-6 relative overflow-hidden">
+        <!-- Decorative Background Elements (Abstract shapes for warmth) -->
+        <div
+            class="absolute -top-[20%] -left-[10%] w-[50%] h-[50%] bg-primary/5 rounded-full blur-[120px] pointer-events-none">
+        </div>
+        <div
+            class="absolute top-[40%] -right-[10%] w-[40%] h-[40%] bg-orange-200/20 rounded-full blur-[100px] pointer-events-none">
+        </div>
+        <!-- Auth Card -->
+        <div
+            class="w-full max-w-[440px] bg-surface-light dark:bg-[#2a1d18] rounded-2xl shadow-soft p-8 sm:p-10 relative z-20 border border-stone-100 dark:border-stone-800">
+            <!-- Header -->
+            <div class="text-center mb-8">
+                <div
+                    class="mx-auto bg-primary/10 w-14 h-14 rounded-full flex items-center justify-center mb-4 text-primary">
+                    <span class="material-symbols-outlined text-3xl">auto_awesome</span>
+                </div>
+                <h1 class="text-2xl font-bold text-text-main mb-2">Welcome to StoryBond</h1>
+                <p class="text-text-secondary text-sm">Make your child the hero of their story.</p>
+            </div>
+            <!-- Toggle (Login / Signup) -->
+            <!-- Toggle (Login / Signup) -->
+            <div class="bg-stone-100 dark:bg-stone-800 p-1 rounded-lg flex mb-8">
+                <button id="btn-toggle-login"
+                    class="flex-1 py-2 px-4 text-sm font-medium rounded-md bg-white dark:bg-[#3a2a24] text-text-main shadow-sm transition-all duration-200">
+                    Log in
+                </button>
+                <button id="btn-toggle-signup"
+                    class="flex-1 py-2 px-4 text-sm font-medium rounded-md text-text-secondary hover:text-text-main hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-200">
+                    Create account
+                </button>
+            </div>
+            <!-- Form -->
+            <form id="sign-in-form" class="space-y-5" onsubmit="event.preventDefault();">
+                <!-- Email Field -->
+                <div class="space-y-1.5">
+                    <label class="block text-sm font-medium text-text-main" for="email">
+                        Email address
+                    </label>
+                    <div class="relative">
+                        <input
+                            class="block w-full rounded-lg border-stone-200 dark:border-stone-700 bg-white dark:bg-[#1a120f] px-4 py-3 text-text-main shadow-input placeholder:text-stone-400 focus:border-primary focus:ring-primary sm:text-sm transition-shadow"
+                            id="email" name="email" placeholder="parent@example.com" type="email" required />
+                        <div
+                            class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-stone-400">
+                            <span class="material-symbols-outlined text-[20px]">mail</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Password Field -->
+                <div class="space-y-1.5">
+                    <div class="flex items-center justify-between">
+                        <label class="block text-sm font-medium text-text-main" for="password">
+                            Password
+                        </label>
+                        <button type="button" id="link-forgot-password"
+                            class="text-xs font-medium text-primary hover:text-primary-hover">
+                            Forgot password?
+                        </button>
+                    </div>
+                    <div class="relative">
+                        <input
+                            class="block w-full rounded-lg border-stone-200 dark:border-stone-700 bg-white dark:bg-[#1a120f] px-4 py-3 text-text-main shadow-input placeholder:text-stone-400 focus:border-primary focus:ring-primary sm:text-sm transition-shadow"
+                            id="password" name="password" placeholder="••••••••" type="password" required />
+                        <button
+                            class="absolute inset-y-0 right-0 flex items-center pr-3 text-stone-400 hover:text-text-secondary cursor-pointer"
+                            type="button">
+                            <span class="material-symbols-outlined text-[20px]">visibility_off</span>
+                        </button>
+                    </div>
+                </div>
+                <!-- Submit Button -->
+                <button type="submit" id="submit-btn"
+                    class="w-full flex items-center justify-center rounded-lg bg-primary px-4 py-3 text-sm font-bold text-white shadow-sm hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors">
+                    Sign In
+                </button>
+                <div id="error-message" class="hidden text-sm text-red-600 text-center mt-2"></div>
+            </form>
+            <!-- Divider -->
+            <div class="relative mt-8 mb-6">
+                <div aria-hidden="true" class="absolute inset-0 flex items-center">
+                    <div class="w-full border-t border-stone-200 dark:border-stone-700"></div>
+                </div>
+                <div class="relative flex justify-center">
+                    <span class="bg-surface-light dark:bg-[#2a1d18] px-3 text-xs font-medium text-text-secondary">Or
+                        continue with</span>
+                </div>
+            </div>
+            <!-- Social Auth -->
+            <div class="grid grid-cols-2 gap-3">
+                <a href="/api/auth/google" target="_top"
+                    class="flex w-full items-center justify-center gap-2 rounded-lg border border-stone-200 dark:border-stone-700 bg-white dark:bg-[#1a120f] px-3 py-2.5 text-sm font-medium text-text-main shadow-sm hover:bg-stone-50 dark:hover:bg-stone-800 transition-colors">
+                    <svg aria-hidden="true" class="h-5 w-5" viewbox="0 0 24 24">
+                        <path class="text-text-main dark:text-white"
+                            d="M12.0003 20.45c4.6667 0 8.45-3.7833 8.45-8.45 0-.4167-.0334-.8167-.1-1.2h-8.35v2.4h4.8166c-.2166 1.1333-1.25 3.1-4.8166 3.1-2.9 0-5.2667-2.3667-5.2667-5.2667s2.3667-5.2666 5.2667-5.2666c1.2833 0 2.4.45 3.3166 1.3166l1.8334-1.8333C15.9336 4.0833 14.0836 3.3333 12.0003 3.3333c-4.6667 0-8.45 3.7834-8.45 8.45s3.7833 8.45 8.45 8.45z"
+                            fill="currentColor"></path>
+                    </svg>
+                    <span>Google</span>
+                </a>
+                <button
+                    class="flex w-full items-center justify-center gap-2 rounded-lg border border-stone-200 dark:border-stone-700 bg-white dark:bg-[#1a120f] px-3 py-2.5 text-sm font-medium text-text-main shadow-sm hover:bg-stone-50 dark:hover:bg-stone-800 transition-colors">
+                    <svg aria-hidden="true" class="h-5 w-5" fill="currentColor" viewbox="0 0 24 24">
+                        <path
+                            d="M13.2 2.39999C13.2 2.39999 12.9867 3.9788 12.16 4.96544C11.4133 5.86211 10.32 6.44544 9.49333 6.44544C9.49333 6.44544 9.38666 6.44544 9.30666 6.42311C9.30666 6.42311 9.46666 4.96544 10.4267 3.82211C11.1733 2.90322 12.3733 2.221 13.2 2.39999ZM17.1467 16.9231C16.48 17.8875 15.3067 19.5698 14.16 19.5698C13.0667 19.5698 12.72 18.9198 11.4667 18.9198C10.2133 18.9198 9.81333 19.5475 8.8 19.5698C7.68 19.5921 6.34666 17.7088 5.6 16.6331C4.08 14.4365 2.93333 11.0942 4.48 8.42533C5.25333 7.08088 6.64 6.22088 8.08 6.19855C9.17333 6.19855 10.2133 6.93855 10.88 6.93855C11.5467 6.93855 12.8 6.042 14.0533 6.17644C14.5867 6.19855 16.08 6.37755 17.04 7.78977C16.9867 7.81211 15.2267 8.85088 15.2533 11.5875C15.28 14.302 17.6533 15.2665 17.68 15.2888C17.6533 15.3554 17.4933 15.9388 17.1467 16.9231Z">
+                        </path>
+                    </svg>
+                    <span>Apple</span>
+                </button>
+            </div>
+            <!-- Footer for Card -->
+            <p class="mt-8 text-center text-xs text-text-secondary">
+                By signing in, you agree to our
+                <a class="font-medium text-text-main hover:text-primary hover:underline" href="#">Terms of Service</a>
+                and
+                <a class="font-medium text-text-main hover:text-primary hover:underline" href="#">Privacy Policy</a>.
+            </p>
+        </div>
+        <!-- Bottom Quote for Reassurance -->
+        <div class="absolute bottom-6 left-0 right-0 text-center px-6 hidden sm:block">
+            <p class="text-sm text-text-secondary opacity-70 italic font-medium">"Stories are the creative conversion of
+                life itself into a more powerful, clearer, and more meaningful experience."</p>
+        </div>
+    </main>
+    <!-- Image Description -->
+    <div style="display:none;">
+        <img alt="Abstract gradient background"
+            data-alt="Abstract soft blurry gradient circles in coral and orange tones" src="" />
+    </div>
+</body>
+<script>
+</script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        let isLoginMode = true;
+
+        const form = document.getElementById('sign-in-form');
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        const submitBtn = document.getElementById('submit-btn');
+        const errorMessage = document.getElementById('error-message');
+        const btnToggleLogin = document.getElementById('btn-toggle-login');
+        const btnToggleSignup = document.getElementById('btn-toggle-signup');
+        const linkForgotPassword = document.getElementById('link-forgot-password');
+
+        // Toggle Mode
+        const setMode = (login) => {
+            isLoginMode = login;
+            errorMessage.classList.add('hidden');
+            errorMessage.innerText = '';
+
+            if (isLoginMode) {
+                // UI: Login Active
+                btnToggleLogin.className = "flex-1 py-2 px-4 text-sm font-medium rounded-md bg-white dark:bg-[#3a2a24] text-text-main shadow-sm transition-all duration-200";
+                btnToggleSignup.className = "flex-1 py-2 px-4 text-sm font-medium rounded-md text-text-secondary hover:text-text-main hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-200";
+                submitBtn.innerText = "Sign In";
+                linkForgotPassword.classList.remove('hidden');
+            } else {
+                // UI: Signup Active
+                btnToggleSignup.className = "flex-1 py-2 px-4 text-sm font-medium rounded-md bg-white dark:bg-[#3a2a24] text-text-main shadow-sm transition-all duration-200";
+                btnToggleLogin.className = "flex-1 py-2 px-4 text-sm font-medium rounded-md text-text-secondary hover:text-text-main hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-200";
+                submitBtn.innerText = "Create Account";
+                linkForgotPassword.classList.add('hidden');
+            }
+        };
+
+        btnToggleLogin.addEventListener('click', () => setMode(true));
+        btnToggleSignup.addEventListener('click', () => setMode(false));
+
+        // Forgot Password
+        linkForgotPassword.addEventListener('click', async (e) => {
+            e.preventDefault();
+            const email = emailInput.value;
+            if (!email) {
+                errorMessage.innerText = "Please enter your email address first.";
+                errorMessage.classList.remove('hidden');
+                return;
+            }
+
+            if (!confirm(`Send password reset link to ${email}?`)) return;
+
+            const originalText = linkForgotPassword.innerText;
+            linkForgotPassword.innerText = "Sending...";
+
+            const formData = new FormData();
+            formData.append('email', email);
+
+            try {
+                const response = await fetch('/api/reset-password', { method: 'POST', body: formData });
+                const data = await response.json();
+                if (response.ok) {
+                    alert(data.message || "Reset link sent!");
+                } else {
+                    throw new Error(data.error);
+                }
+            } catch (err) {
+                alert(err.message || "Failed to send reset link.");
+            } finally {
+                linkForgotPassword.innerText = originalText;
+            }
+        });
+
+        // Form Submit
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = emailInput.value;
+            const password = passwordInput.value;
+
+            // Reset UI
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="material-symbols-outlined animate-spin">progress_activity</span>';
+            errorMessage.classList.add('hidden');
+            errorMessage.innerText = '';
+
+            const formData = new FormData();
+            formData.append('email', email);
+            formData.append('password', password);
+
+            const endpoint = isLoginMode ? '/api/login' : '/api/signup';
+
+            try {
+                const response = await fetch(endpoint, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    if (isLoginMode) {
+                        // Redirect on login success
+                        window.top.location.href = '/nursery';
+                    } else {
+                        // Signup success (likely needs email confirmation)
+                        alert(data.message || "Account created! Please check your email.");
+                        // Optionally switch to login mode or stay here
+                        setMode(true);
+                    }
+                } else {
+                    throw new Error(data.error || 'Authentication failed');
+                }
+            } catch (error) {
+                errorMessage.innerText = error.message;
+                errorMessage.classList.remove('hidden');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerText = isLoginMode ? 'Sign In' : 'Create Account';
+            }
+        });
+    });
+</script>
+
+</html>

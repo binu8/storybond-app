@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>The Nursery Dashboard - StoryBond</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#e85e30",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#211511",
+                        // Derived neutrals for harmony
+                        "neutral-50": "#fdf8f6",
+                        "neutral-100": "#fbece8",
+                        "neutral-200": "#f6d5ca",
+                        "neutral-600": "#8f5e50",
+                        "neutral-800": "#3d2922",
+                        "neutral-900": "#181311",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for a cleaner look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background-color: #f6d5ca;
+            border-radius: 20px;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark font-display text-neutral-900 dark:text-neutral-50 min-h-screen flex flex-col antialiased selection:bg-primary/30 selection:text-primary">
+    <!-- Top Navigation -->
+    <header
+        class="sticky top-0 z-50 w-full border-b border-neutral-200 dark:border-neutral-800 bg-white/80 dark:bg-neutral-900/80 backdrop-blur-md">
+        <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+            <a href="/nursery" target="_top" class="flex items-center gap-2 hover:opacity-80 transition-opacity">
+                <div
+                    class="flex size-8 items-center justify-center rounded-lg bg-primary text-white shadow-md shadow-primary/20">
+                    <span class="material-symbols-outlined text-xl">auto_stories</span>
+                </div>
+                <h1 class="text-xl font-bold tracking-tight text-neutral-900 dark:text-white">StoryBond</h1>
+            </a>
+            <nav class="hidden md:flex items-center gap-8">
+                <a class="text-sm font-medium text-primary" href="#">The Nursery</a>
+                <a class="text-sm font-medium text-neutral-600 dark:text-neutral-400 hover:text-primary transition-colors"
+                    href="#">Library</a>
+                <a class="text-sm font-medium text-neutral-600 dark:text-neutral-400 hover:text-primary transition-colors"
+                    href="#">Gift Shop</a>
+            </nav>
+            <div class="flex items-center gap-4">
+                <button
+                    class="relative rounded-full p-1 text-neutral-500 hover:text-neutral-700 dark:text-neutral-400 dark:hover:text-neutral-200 transition-colors">
+                    <span class="material-symbols-outlined">notifications</span>
+                    <span
+                        class="absolute top-1 right-1 h-2 w-2 rounded-full bg-primary ring-2 ring-white dark:ring-neutral-900"></span>
+                </button>
+                <div class="h-8 w-8 cursor-pointer overflow-hidden rounded-full border border-neutral-200 dark:border-neutral-700 bg-neutral-100"
+                    title="User Profile">
+                    <img alt="User Profile" class="h-full w-full object-cover" data-alt="User avatar with initials PS"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsBObvJuGeIeqILebk0ZbaIPEw3tXO-wY5xjhBYB5WVM9PdGBaR9yswEBRuw1G2FaaHzCwg6TX2sUMrc7FwAtta-g0HZdChoe6CZapthfEA4mF-a_A3qRt--UVhEp4QoeePiMwHUdq_YNq70S7ljqL9NJP4Fo_8aXcFiCbbCQL4y7HCavLVzm6vcpP1z26dMTS4H3nYvnzUn9mDLWi0Z4VvZp8gnh_sNFdHB5SN5J24dDtJ6bVikDTxSgXYmpm2Al8LDBvMreU3VuQ" />
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- Main Content -->
+    <main class="flex-1">
+        <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+            <!-- Welcome Header Section -->
+            <div
+                class="mb-10 flex flex-col justify-between gap-6 border-b border-neutral-200 dark:border-neutral-800 pb-8 md:flex-row md:items-center">
+                <div class="flex flex-col gap-1">
+                    <h2 class="text-3xl font-black tracking-tight text-neutral-900 dark:text-white sm:text-4xl">Welcome,
+                        Priya</h2>
+                    <p class="text-base text-neutral-600 dark:text-neutral-400">Manage your nursery and create magical
+                        memories.</p>
+                </div>
+                <div>
+                    <a href="/story-lab" target="_top"
+                        class="group inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-primary/30 transition-all hover:bg-primary/90 hover:shadow-primary/40 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 dark:focus:ring-offset-neutral-900">
+                        <span class="material-symbols-outlined text-[20px]">add_circle</span>
+                        Create New Story
+                    </a>
+                </div>
+            </div>
+            <!-- Stats / Quick View (Optional, adds premium dashboard feel) -->
+            <div class="mb-10 grid grid-cols-1 gap-4 sm:grid-cols-3">
+                <div
+                    class="rounded-xl border border-neutral-200 bg-white p-5 shadow-sm dark:border-neutral-800 dark:bg-neutral-900/50">
+                    <div class="flex items-center gap-4">
+                        <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                            <span class="material-symbols-outlined">menu_book</span>
+                        </div>
+                        <div>
+                            <p class="text-sm font-medium text-neutral-500 dark:text-neutral-400">Total Stories</p>
+                            <p class="text-2xl font-bold text-neutral-900 dark:text-white">12</p>
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="rounded-xl border border-neutral-200 bg-white p-5 shadow-sm dark:border-neutral-800 dark:bg-neutral-900/50">
+                    <div class="flex items-center gap-4">
+                        <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                            <span class="material-symbols-outlined">face</span>
+                        </div>
+                        <div>
+                            <p class="text-sm font-medium text-neutral-500 dark:text-neutral-400">Heroes</p>
+                            <p class="text-2xl font-bold text-neutral-900 dark:text-white">3</p>
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="rounded-xl border border-neutral-200 bg-white p-5 shadow-sm dark:border-neutral-800 dark:bg-neutral-900/50">
+                    <div class="flex items-center gap-4">
+                        <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                            <span class="material-symbols-outlined">redeem</span>
+                        </div>
+                        <div>
+                            <p class="text-sm font-medium text-neutral-500 dark:text-neutral-400">Gifts Created</p>
+                            <p class="text-2xl font-bold text-neutral-900 dark:text-white">5</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Content Grid Section -->
+            <div class="flex items-center justify-between pb-6">
+                <h3 class="text-xl font-bold text-neutral-900 dark:text-white">Your Bookshelf</h3>
+                <div class="flex items-center gap-2">
+                    <span class="text-sm text-neutral-500 dark:text-neutral-400">Sort by:</span>
+                    <select
+                        class="border-none bg-transparent py-0 pl-2 pr-8 text-sm font-semibold text-neutral-900 focus:ring-0 dark:text-white cursor-pointer">
+                        <option>Newest First</option>
+                        <option>Oldest First</option>
+                    </select>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+                <!-- Card 1 -->
+                <article
+                    class="group flex flex-col overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-sm transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-neutral-200/50 dark:border-neutral-800 dark:bg-neutral-900 dark:hover:shadow-black/50">
+                    <div class="relative aspect-[4/3] w-full overflow-hidden bg-neutral-100">
+                        <img alt="Story cover"
+                            class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                            data-alt="Magical robot standing on a moon crater landscape"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUXZg3B888YTyvlCiR25GxFKNW1EP3U-q2tvOL4882SxM37uc_UoYAyQKwUVVQop3MIuZeMcio1QFoq4SY1wMiAXV9ZqLNUGUDD56VwZzJ-kkOA0KNs0HG_2doNmIG4VZe-y8eG-GP56T9YZL_ITNmqNiyDcKm2nz_LpqwmDPoP-8WmdACxUU7LdNBR8jk7kkzWZMD6GPCtwWdUSpTdZk8Z1lYT2BRmDdQdGlW-hzux1LFHwnEaCinLtDaIzPJLmcXOWcuOGBUV1YQ" />
+                        <div
+                            class="absolute right-3 top-3 rounded-full bg-black/60 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm">
+                            Created Oct 24, 2023
+                        </div>
+                    </div>
+                    <div class="flex flex-1 flex-col p-5">
+                        <div class="mb-3 flex items-center gap-2">
+                            <span
+                                class="inline-flex items-center rounded bg-primary/10 px-2 py-1 text-xs font-bold text-primary">
+                                Hero: Aarav
+                            </span>
+                            <span class="text-xs text-neutral-500 dark:text-neutral-400">Sci-Fi Adventure</span>
+                        </div>
+                        <h4
+                            class="mb-2 text-xl font-bold leading-tight text-neutral-900 dark:text-white group-hover:text-primary transition-colors">
+                            Aarav and the Moon Robot
+                        </h4>
+                        <p class="mb-6 line-clamp-2 text-sm text-neutral-600 dark:text-neutral-400 flex-1">
+                            Aarav builds a friendly robot from spare parts and travels to the moon to find the lost star
+                            crystals.
+                        </p>
+                        <div class="mt-auto grid grid-cols-2 gap-3">
+                            <a href="/reading-room" target="_top"
+                                class="flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-primary/90">
+                                <span class="material-symbols-outlined text-[18px]">visibility</span>
+                                Read Story
+                            </a>
+                            <a href="/gift-shop" target="_top"
+                                class="flex items-center justify-center gap-2 rounded-lg border border-neutral-200 bg-transparent px-4 py-2.5 text-sm font-bold text-neutral-700 transition-colors hover:border-primary/30 hover:bg-primary/5 hover:text-primary dark:border-neutral-700 dark:text-neutral-300 dark:hover:text-primary">
+                                <span class="material-symbols-outlined text-[18px]">card_giftcard</span>
+                                Gift This
+                            </a>
+                        </div>
+                    </div>
+                </article>
+                <!-- Card 2 -->
+                <article
+                    class="group flex flex-col overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-sm transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-neutral-200/50 dark:border-neutral-800 dark:bg-neutral-900 dark:hover:shadow-black/50">
+                    <div class="relative aspect-[4/3] w-full overflow-hidden bg-neutral-100">
+                        <img alt="Story cover"
+                            class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                            data-alt="Abstract colorful galaxy with stars and nebulas"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAx9Mgdetuqh6S4uCjE7_pNzs_uFfZjyKhDPpNMspcbL5cIPBtq0o0rN3yg9nd-nJSCr-EYZQ2wnzAskQPtPbDZBXT7FjB4b4zPn13xe1nzEpbSDhJVB64I3jiG7d1UeJlKCv2IgNgqxZ_XXgaOYqjwtlo9yAf7E_pRHs7lQIVAWBflFq6-1JQTbLxbS86IgAfvSqZebhuuve-mmXrRoZlSEte9_ltq7OH4d6M0v08ArZAFOX-0dXrWG2QHEWDBZ8n35aVKEqNsOv9S" />
+                        <div
+                            class="absolute right-3 top-3 rounded-full bg-black/60 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm">
+                            Created Oct 18, 2023
+                        </div>
+                    </div>
+                    <div class="flex flex-1 flex-col p-5">
+                        <div class="mb-3 flex items-center gap-2">
+                            <span
+                                class="inline-flex items-center rounded bg-primary/10 px-2 py-1 text-xs font-bold text-primary">
+                                Hero: Zoya
+                            </span>
+                            <span class="text-xs text-neutral-500 dark:text-neutral-400">Space Fantasy</span>
+                        </div>
+                        <h4
+                            class="mb-2 text-xl font-bold leading-tight text-neutral-900 dark:text-white group-hover:text-primary transition-colors">
+                            Zoya's Galactic Journey
+                        </h4>
+                        <p class="mb-6 line-clamp-2 text-sm text-neutral-600 dark:text-neutral-400 flex-1">
+                            Zoya discovers a secret map in her attic that leads her on an interstellar journey across
+                            the Milky Way.
+                        </p>
+                        <div class="mt-auto grid grid-cols-2 gap-3">
+                            <button
+                                class="flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-primary/90">
+                                <span class="material-symbols-outlined text-[18px]">visibility</span>
+                                Read Story
+                            </button>
+                            <button
+                                class="flex items-center justify-center gap-2 rounded-lg border border-neutral-200 bg-transparent px-4 py-2.5 text-sm font-bold text-neutral-700 transition-colors hover:border-primary/30 hover:bg-primary/5 hover:text-primary dark:border-neutral-700 dark:text-neutral-300 dark:hover:text-primary">
+                                <span class="material-symbols-outlined text-[18px]">card_giftcard</span>
+                                Gift This
+                            </button>
+                        </div>
+                    </div>
+                </article>
+                <!-- Card 3 -->
+                <article
+                    class="group flex flex-col overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-sm transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-neutral-200/50 dark:border-neutral-800 dark:bg-neutral-900 dark:hover:shadow-black/50">
+                    <div class="relative aspect-[4/3] w-full overflow-hidden bg-neutral-100">
+                        <img alt="Story cover"
+                            class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                            data-alt="Underwater coral reef scene with bright blue water"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3epbSjK0pYE3TV0OdHX9nudg2-gXdy7gDv6zFDkMn65kKiBusZ-K4W6P5Nn9Wc4X2z8xuQspAgoRdrw44s0RbFr3mlTHcvkWJ0q0M5fYGp1p7bKhaz5Qn9G9eUgVnYPrm9jz9rT3zLY2kkQ4rudQ5cZ6X37nenSqsuuyuw2h_whUTho5Zts6kFYOwlex6pt4qp5sh8tTi1-rZt-ev0ZA2XreMPZ4wNwoVJywFxkMqbbezmP1wwpG7n-7IBcZBuORcoUX8mjKoAiN0" />
+                        <div
+                            class="absolute right-3 top-3 rounded-full bg-black/60 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm">
+                            Created Oct 10, 2023
+                        </div>
+                    </div>
+                    <div class="flex flex-1 flex-col p-5">
+                        <div class="mb-3 flex items-center gap-2">
+                            <span
+                                class="inline-flex items-center rounded bg-primary/10 px-2 py-1 text-xs font-bold text-primary">
+                                Hero: Rohan
+                            </span>
+                            <span class="text-xs text-neutral-500 dark:text-neutral-400">Nature Exploration</span>
+                        </div>
+                        <h4
+                            class="mb-2 text-xl font-bold leading-tight text-neutral-900 dark:text-white group-hover:text-primary transition-colors">
+                            Rohan's Deep Sea Quest
+                        </h4>
+                        <p class="mb-6 line-clamp-2 text-sm text-neutral-600 dark:text-neutral-400 flex-1">
+                            Rohan befriends a shy dolphin and explores the hidden wonders of the Great Barrier Reef.
+                        </p>
+                        <div class="mt-auto grid grid-cols-2 gap-3">
+                            <button
+                                class="flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-primary/90">
+                                <span class="material-symbols-outlined text-[18px]">visibility</span>
+                                Read Story
+                            </button>
+                            <button
+                                class="flex items-center justify-center gap-2 rounded-lg border border-neutral-200 bg-transparent px-4 py-2.5 text-sm font-bold text-neutral-700 transition-colors hover:border-primary/30 hover:bg-primary/5 hover:text-primary dark:border-neutral-700 dark:text-neutral-300 dark:hover:text-primary">
+                                <span class="material-symbols-outlined text-[18px]">card_giftcard</span>
+                                Gift This
+                            </button>
+                        </div>
+                    </div>
+                </article>
+                <!-- Card 4 (Added to show grid flow) -->
+                <article
+                    class="group flex flex-col overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-sm transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-neutral-200/50 dark:border-neutral-800 dark:bg-neutral-900 dark:hover:shadow-black/50">
+                    <div class="relative aspect-[4/3] w-full overflow-hidden bg-neutral-100">
+                        <img alt="Story cover"
+                            class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                            data-alt="Magical forest with golden light and fireflies"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHNjKQvT6dL2EtrIxEU_O00YDKKSYsKHqdk6yY_N8SfSiumNi6mXtb7-bcPVMepuzZ_ZS3W810SigpkEljH2C7urf9VOb4ElZRVNY82uQaYdnYQNFuJk4S4lefkzYbXNa1ITkjPW0dJ2ep8rPH_0Uc2C_JUke4t2eiDw_7aUWtA3N46t9WvOsFeXoZkjCbIvV3H_lqyNlL5wUHLu6L5b7BkBy66fcUfutxxcaXbfSTY4ii_ZeayJ8habtBX9oJQfOm4tDnDdPwi1V2" />
+                        <div
+                            class="absolute right-3 top-3 rounded-full bg-black/60 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm">
+                            Created Sep 28, 2023
+                        </div>
+                    </div>
+                    <div class="flex flex-1 flex-col p-5">
+                        <div class="mb-3 flex items-center gap-2">
+                            <span
+                                class="inline-flex items-center rounded bg-primary/10 px-2 py-1 text-xs font-bold text-primary">
+                                Hero: Aarav
+                            </span>
+                            <span class="text-xs text-neutral-500 dark:text-neutral-400">Fantasy</span>
+                        </div>
+                        <h4
+                            class="mb-2 text-xl font-bold leading-tight text-neutral-900 dark:text-white group-hover:text-primary transition-colors">
+                            The Secret of the Golden Forest
+                        </h4>
+                        <p class="mb-6 line-clamp-2 text-sm text-neutral-600 dark:text-neutral-400 flex-1">
+                            Aarav finds a magical key that opens a door to a forest where the trees whisper ancient
+                            secrets.
+                        </p>
+                        <div class="mt-auto grid grid-cols-2 gap-3">
+                            <button
+                                class="flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-primary/90">
+                                <span class="material-symbols-outlined text-[18px]">visibility</span>
+                                Read Story
+                            </button>
+                            <button
+                                class="flex items-center justify-center gap-2 rounded-lg border border-neutral-200 bg-transparent px-4 py-2.5 text-sm font-bold text-neutral-700 transition-colors hover:border-primary/30 hover:bg-primary/5 hover:text-primary dark:border-neutral-700 dark:text-neutral-300 dark:hover:text-primary">
+                                <span class="material-symbols-outlined text-[18px]">card_giftcard</span>
+                                Gift This
+                            </button>
+                        </div>
+                    </div>
+                </article>
+                <!-- Card 5 (Added to show grid flow) -->
+                <article
+                    class="group flex flex-col overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-sm transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-neutral-200/50 dark:border-neutral-800 dark:bg-neutral-900 dark:hover:shadow-black/50">
+                    <div class="relative aspect-[4/3] w-full overflow-hidden bg-neutral-100">
+                        <img alt="Story cover"
+                            class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                            data-alt="Dinosaur silhouette against a sunset sky"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCp26NPczglV7V6eTG5Giq_hqi_gS-Cqk0EYuLBS-h28ISvyQ5q_dsZ17isGCLnrpIQIVR-q4oPa561AMay5NbJ8lYp0nkaKp97W_kOKC4sKHWFjFwNMfWHrBdRxGX1DMaojR_EAryutPmigJUjhNLWVCsfyHvWuNcfrZ3B3DeDEz0k0YpRb6ztrFph5EG9iLGpJ1wOf2uAY8p2YsSf4GsQCVPqlu7R4A6GYuhBrlTWifhhpq9_Q3mg8uGuql2XxrtSgi3S6Fwy1e4R" />
+                        <div
+                            class="absolute right-3 top-3 rounded-full bg-black/60 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm">
+                            Created Sep 15, 2023
+                        </div>
+                    </div>
+                    <div class="flex flex-1 flex-col p-5">
+                        <div class="mb-3 flex items-center gap-2">
+                            <span
+                                class="inline-flex items-center rounded bg-primary/10 px-2 py-1 text-xs font-bold text-primary">
+                                Hero: Kabir
+                            </span>
+                            <span class="text-xs text-neutral-500 dark:text-neutral-400">Prehistoric</span>
+                        </div>
+                        <h4
+                            class="mb-2 text-xl font-bold leading-tight text-neutral-900 dark:text-white group-hover:text-primary transition-colors">
+                            Kabir and the Gentle T-Rex
+                        </h4>
+                        <p class="mb-6 line-clamp-2 text-sm text-neutral-600 dark:text-neutral-400 flex-1">
+                            Kabir travels back in time and learns that not all dinosaurs are scary monsters.
+                        </p>
+                        <div class="mt-auto grid grid-cols-2 gap-3">
+                            <button
+                                class="flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-primary/90">
+                                <span class="material-symbols-outlined text-[18px]">visibility</span>
+                                Read Story
+                            </button>
+                            <button
+                                class="flex items-center justify-center gap-2 rounded-lg border border-neutral-200 bg-transparent px-4 py-2.5 text-sm font-bold text-neutral-700 transition-colors hover:border-primary/30 hover:bg-primary/5 hover:text-primary dark:border-neutral-700 dark:text-neutral-300 dark:hover:text-primary">
+                                <span class="material-symbols-outlined text-[18px]">card_giftcard</span>
+                                Gift This
+                            </button>
+                        </div>
+                    </div>
+                </article>
+                <!-- Add New Placeholer Card -->
+                <article
+                    class="group flex flex-col items-center justify-center overflow-hidden rounded-xl border-2 border-dashed border-neutral-300 bg-neutral-50 p-8 text-center transition-all hover:border-primary/50 hover:bg-primary/5 dark:border-neutral-700 dark:bg-neutral-900/30 dark:hover:border-primary/50">
+                    <div
+                        class="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-neutral-100 group-hover:bg-white dark:bg-neutral-800 dark:group-hover:bg-neutral-800 text-neutral-400 group-hover:text-primary transition-colors">
+                        <span class="material-symbols-outlined text-3xl">add</span>
+                    </div>
+                    <h4 class="mb-2 text-lg font-bold text-neutral-900 dark:text-white">Create a New Adventure</h4>
+                    <p class="mb-6 text-sm text-neutral-500 dark:text-neutral-400">
+                        Start a new magical journey for your little hero.
+                    </p>
+                    <a href="/story-lab" target="_top"
+                        class="rounded-lg bg-white border border-neutral-200 px-4 py-2 text-sm font-bold text-text-neutral-700 shadow-sm transition-all hover:border-primary hover:text-primary dark:bg-neutral-800 dark:border-neutral-700 dark:text-white">
+                        Start Creating
+                    </a>
+                </article>
+            </div>
+            <!-- Pagination -->
+            <div class="mt-12 flex items-center justify-center">
+                <nav
+                    class="flex items-center gap-2 rounded-full border border-neutral-200 bg-white p-2 shadow-sm dark:border-neutral-800 dark:bg-neutral-900">
+                    <a class="flex h-9 w-9 items-center justify-center rounded-full text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-white transition-colors"
+                        href="#">
+                        <span class="material-symbols-outlined text-sm">arrow_back_ios_new</span>
+                    </a>
+                    <a class="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-sm font-bold text-white shadow-md shadow-primary/30"
+                        href="#">1</a>
+                    <a class="flex h-9 w-9 items-center justify-center rounded-full text-sm font-medium text-neutral-600 hover:bg-neutral-100 dark:text-neutral-400 dark:hover:bg-neutral-800 transition-colors"
+                        href="#">2</a>
+                    <a class="flex h-9 w-9 items-center justify-center rounded-full text-sm font-medium text-neutral-600 hover:bg-neutral-100 dark:text-neutral-400 dark:hover:bg-neutral-800 transition-colors"
+                        href="#">3</a>
+                    <a class="flex h-9 w-9 items-center justify-center rounded-full text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-white transition-colors"
+                        href="#">
+                        <span class="material-symbols-outlined text-sm">arrow_forward_ios</span>
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </main>
+    <!-- Footer -->
+    <footer class="border-t border-neutral-200 bg-white mt-auto dark:border-neutral-800 dark:bg-neutral-900">
+        <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+            <div class="flex flex-col items-center justify-between gap-4 md:flex-row">
+                <p class="text-sm text-neutral-500 dark:text-neutral-400">© 2023 StoryBond. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <a class="text-sm text-neutral-500 hover:text-primary dark:text-neutral-400 transition-colors"
+                        href="#">Help Center</a>
+                    <a class="text-sm text-neutral-500 hover:text-primary dark:text-neutral-400 transition-colors"
+                        href="#">Privacy Policy</a>
+                    <a class="text-sm text-neutral-500 hover:text-primary dark:text-neutral-400 transition-colors"
+                        href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+<script>
+    document.addEventListener('DOMContentLoaded', async () => {
+        const storiesContainer = document.getElementById('stories-container');
+
+        try {
+            const response = await fetch('/api/stories');
+            if (!response.ok) throw new Error('Failed to fetch stories');
+
+            const stories = await response.json();
+
+            if (stories.length === 0) {
+                storiesContainer.innerHTML = '<div class="col-span-full text-center py-10 text-gray-500">No stories yet. Create one!</div>';
+                return;
+            }
+
+            storiesContainer.innerHTML = ''; // Clear loading
+
+            stories.forEach(story => {
+                const card = document.createElement('div');
+                card.className = "group relative flex flex-col bg-white dark:bg-[#261e1b] rounded-2xl border border-[#e5dedc] dark:border-[#4a3b36] overflow-hidden hover:shadow-xl hover:shadow-[#886c63]/10 transition-all duration-300 transform hover:-translate-y-1";
+
+                // Fallback avatar/image logic for demo (Stitch didn't generate unique per story)
+                const heroImage = story.hero_image_url || "https://lh3.googleusercontent.com/aida-public/AB6AXuDT-64tW3DbhRe9q4s9Fqg1jrwYyeNnO5K2Wuv84yJqV3_GnyWvM7kC3v5iKq2Xy4b9hB7Lz5_e8X0p3m6qD9f4N1J2H8R_o5t7Y6v3wA0k1B2M4n5P6Q7R8S9T0U1V2W3X4Y5Z";
+                const childAvatar = "https://lh3.googleusercontent.com/aida-public/AB6AXuD4A81xKQOWrgrvlyIWkxIsoTQOWo_bYdwKbwFB_JLMHgok_q6thHRgFnfnBGt2vnklRD25A_CcM9KlT9aLAakJtoMWycIT3KbBNUYGy0KKU1yUCtsQHPRd3-lXIZGdeRybooSavQN0mS_rnKauS5qytb3quVKrD0z9BWv16Tbz-ENFAr0aB0k9kLmH90LcoUNhDUpanS5BCVeoWHwUQ5UblYzREFaTmDGyeqhFwibcfGcQftsqVHCD0SZdiopleIopqq7ujieHBA5v";
+
+                card.innerHTML = `
+                    <div class="relative h-48 overflow-hidden">
+                        <div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-700"
+                            style='background-image: url("${heroImage}");'>
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-60 group-hover:opacity-40 transition-opacity"></div>
+                    </div>
+                    <div class="p-5 flex flex-col flex-grow">
+                        <div class="flex items-start justify-between mb-3">
+                            <h3 class="text-xl font-bold text-[#181311] dark:text-white group-hover:text-primary transition-colors line-clamp-1">
+                                ${story.title || 'New Adventure'}
+                            </h3>
+                        </div>
+                        <p class="text-sm text-[#886c63] dark:text-[#bcaaa5] mb-4 line-clamp-2 leading-relaxed">
+                            ${story.content ? story.content.substring(0, 100) + '...' : 'A new story created for you.'}
+                        </p>
+                        <div class="mt-auto flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <div class="size-6 rounded-full bg-cover bg-center ring-2 ring-white dark:ring-[#261e1b]"
+                                    style='background-image: url("${childAvatar}");'>
+                                </div>
+                                <span class="text-xs font-medium text-[#5c4a44] dark:text-[#bcaaa5]">For ${story.child_name || 'Child'}</span>
+                            </div>
+                            <div class="flex gap-2">
+                                <a href="/reading-room" target="_top"
+                                    class="flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-primary/90">
+                                    <span class="material-symbols-outlined text-[18px]">visibility</span>
+                                    Read Story
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                storiesContainer.appendChild(card);
+            });
+
+        } catch (error) {
+            console.error(error);
+            storiesContainer.innerHTML = '<div class="col-span-full text-center py-10 text-red-500">Could not load stories.</div>';
+        }
+    });
+</script>
+
+</html>
